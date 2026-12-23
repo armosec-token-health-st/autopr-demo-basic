@@ -1,0 +1,22 @@
+name: Nightly
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions: {}
+jobs:
+  report:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "nightly report"
+  windows:
+    runs-on: windows-latest
+    steps:
+      - run: echo "windows job"
+  versions:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo "matrix job"

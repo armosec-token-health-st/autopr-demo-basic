@@ -1,0 +1,30 @@
+name: CI
+
+# Runs on each push and on demand.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      # The code first.
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          echo "building"
+          date > build.txt
+
+  test:
+    name: Test on arm64
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - uses: actions/checkout@v4
+    - run: echo "testing on $(uname -m)"
