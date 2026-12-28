@@ -1,0 +1,12 @@
+name: Branch only
+on: push
+jobs:
+  build:
+    name: Build on the branch
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello
+  windows:
+    runs-on: windows-latest
+    steps:
+      - run: echo hello
